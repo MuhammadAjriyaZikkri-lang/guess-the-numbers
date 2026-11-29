@@ -20,32 +20,20 @@ vector<Pemain> daftarPemain;
 bool warnaAktif = false;
 
 void initWarna() {
-    if (has_colors()) {
-        start_color();
-        use_default_colors();
-        init_pair(1, COLOR_CYAN, -1);
-        init_pair(2, COLOR_GREEN, -1);
-        init_pair(3, COLOR_RED, -1);
-        init_pair(4, COLOR_YELLOW, -1);
-        init_pair(5, COLOR_MAGENTA, -1);
-        warnaAktif = true;
-    }
+    if (!has_colors()) return;
+    start_color();
+    use_default_colors();
+    short warna[] = {COLOR_CYAN, COLOR_GREEN, COLOR_RED, COLOR_YELLOW, COLOR_MAGENTA};
+    for (int i = 0; i < 5; i++) init_pair(i + 1, warna[i], -1);
+    warnaAktif = true;
 }
 
 void pasangWarna(int pair, int ekstraAttr = A_NORMAL) {
-    if (warnaAktif) {
-        attron(COLOR_PAIR(pair) | ekstraAttr);
-    } else if (ekstraAttr != A_NORMAL) {
-        attron(ekstraAttr);
-    }
+    attron((warnaAktif ? COLOR_PAIR(pair) : 0) | ekstraAttr);
 }
 
 void lepasWarna(int pair, int ekstraAttr = A_NORMAL) {
-    if (warnaAktif) {
-        attroff(COLOR_PAIR(pair) | ekstraAttr);
-    } else if (ekstraAttr != A_NORMAL) {
-        attroff(ekstraAttr);
-    }
+    attroff((warnaAktif ? COLOR_PAIR(pair) : 0) | ekstraAttr);
 }
 
 void loadUsers() {
@@ -63,10 +51,6 @@ void loadUsers() {
 
 void saveUsers() {
     ofstream file("users.txt");
-    if (!file.is_open()) {
-        return;
-    }
-
     for (const auto& pemain : daftarPemain) {
         file << pemain.username << " " << pemain.password << " " << pemain.totalScore << "\n";
     }
@@ -83,9 +67,6 @@ int cariPemain(const string& username) {
 
 void simpanRiwayat(const string& username, int point, const string& hasil) {
     ofstream file("riwayat.txt", ios::app);
-    if (!file.is_open()) {
-        return;
-    }
     file << username << " " << point << " " << hasil << "\n";
 }
 
@@ -136,7 +117,6 @@ void registerPemain() {
         tunggu();
         return;
     }
-
     if (adaSpasi(username) || adaSpasi(password)) {
         pasangWarna(3);
         mvprintw(7, 4, "Username dan password tidak boleh mengandung spasi!");
@@ -144,7 +124,6 @@ void registerPemain() {
         tunggu();
         return;
     }
-
     if (cariPemain(username) != -1) {
         pasangWarna(3);
         mvprintw(7, 4, "Username sudah terdaftar!");
@@ -454,10 +433,11 @@ int main() {
         endwin();
         return 0;
     }
-
+const char* menu[] = {"1. Mulai Main", "2. Lihat Leaderboard", "3. Lihat Riwayat Permainan",
+                          "4. Ganti Akun", "5. Keluar"};
     char pilihan;
     do {
-        clear();
+     clear();
         box(stdscr, 0, 0);
 
         pasangWarna(1, A_BOLD);
