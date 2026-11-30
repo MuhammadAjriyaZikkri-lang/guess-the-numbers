@@ -1,9 +1,6 @@
-
-#include <iostream>
 #include <ncurses.h>
 #include <cstdlib>
 #include <ctime>
-#include <cmath>
 #include <vector>
 #include <fstream>
 #include <algorithm>
