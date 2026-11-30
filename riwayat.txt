@@ -1,2 +1,7 @@
 ajriii 0 KALAH
 ajriii 0 KALAH
+ajriii 700 MENANG
+ajriii 700 MENANG
+ajriii 0 KALAH
+ajriii 600 MENANG
+ajriii 0 KALAH
