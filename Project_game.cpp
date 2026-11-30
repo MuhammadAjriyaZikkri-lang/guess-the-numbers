@@ -186,14 +186,18 @@ void mainkanRonde(int idx) {
     int target = (rand() % 100) + 1, nyawa = 5;
     bool menang = false;
 
+    while (nyawa > 0) {
+        move(4, 4);
+        clrtoeol();
+        pasangWarna(nyawa == 1 ? 3 : 2, A_BOLD);
+        mvprintw(4, 4, "Nyawa tersisa: ");
+        for (int i = 0; i < nyawa; i++) {
+            printw("<3 ");
+        } lepasWarna(nyawa == 1 ? 3 : 2, A_BOLD);
+
     pasangWarna(1, A_BOLD);
     mvprintw(2, 4, "Tebak angka 1-100! (Pemain: %s)", daftarPemain[idx].username.c_str());
     lepasWarna(1, A_BOLD);
-
-    while (nyawa > 0) {
-        pasangWarna(nyawa == 1 ? 3 : 2, A_BOLD);
-        mvprintw(4, 4, "Nyawa tersisa: %d   ", nyawa);
-        lepasWarna(nyawa == 1 ? 3 : 2, A_BOLD);
 
         string raw = inputText(6, 4, "Tebakan (1-100)");
         int tebakan = 0;
@@ -210,10 +214,12 @@ void mainkanRonde(int idx) {
             move(8, 4); clrtoeol(); pasangWarna(4); mvprintw(8, 4, "Harus rentang 1-100!"); lepasWarna(4);
             refresh(); continue;
         }
+        
+        if (tebakan == target) {menang = true; break;
+        } else {
+            nyawa--;
+        }
 
-        if (tebakan == target) { menang = true; break; }
-
-        nyawa--;
         move(8, 4); clrtoeol(); move(9, 4); clrtoeol();
         pasangWarna(4);
         mvprintw(8, 4, tebakan > target ? "Terlalu besar!" : "Terlalu kecil!");
